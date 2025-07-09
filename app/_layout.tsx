@@ -1,29 +1,25 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import {StyleSheet, Text, useColorScheme, View} from "react-native";
+import {Stack} from "expo-router";
+import {Colors} from "@/constants/Colors"
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+const RootLayout = () => {
+    const colorScheme = useColorScheme()
+    const theme = Colors[colorScheme] ?? Colors.light
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    return(
+        <>
+            <Stack screenOptions={{
+                headerStyle: {backgroundColor: theme.background},
+                headerTintColor: theme.text,
+            }}>
+                <Stack.Screen name="index" options={{title: 'Home'}}/>
+                <Stack.Screen name="about" options={{title: 'About'}}/>
+            </Stack>
+        </>
+    )
 }
+
+export default RootLayout
+const styles = StyleSheet.create({
+
+})
