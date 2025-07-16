@@ -2,14 +2,21 @@ import { SafeAreaView, Text, StyleSheet } from 'react-native';
 import { Link } from 'expo-router'
 import ThemedView from "@/components/ThemedView";
 import Spacer from "@/components/ui/Spacer";
+import ThemedText from "@/components/ThemedText";
 
 export default function Home() {
     return (
         <ThemedView style={styles.container}>
-            <Text>The Number One App</Text>
+            <ThemedText style={undefined}>The Number One App</ThemedText>
             <Spacer />
-            <Text style={styles.text}>Receipt Tracker App</Text>
-            <Link style={styles.link} href="/about">About Page</Link>
+            <ThemedText style={styles.text}>Receipt Tracker App</ThemedText>
+
+            <Link style={styles.link} href="/login">
+                <ThemedText style={undefined}>Login Page</ThemedText>
+            </Link>
+            <Link style={styles.link} href="/register">
+                <ThemedText style={undefined}>Register Page</ThemedText>
+            </Link>
         </ThemedView>
     );
 }
