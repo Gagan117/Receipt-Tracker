@@ -17,6 +17,9 @@ export default function Home() {
             <Link style={styles.link} href="/register">
                 <ThemedText style={undefined}>Register Page</ThemedText>
             </Link>
+            <Link style={styles.link} href="/profile">
+                <ThemedText style={undefined}>Profile Page</ThemedText>
+            </Link>
         </ThemedView>
     );
 }
