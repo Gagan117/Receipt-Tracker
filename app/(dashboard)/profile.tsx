@@ -1,9 +1,12 @@
 import ThemedView from "@/components/ThemedView";
 import ThemedText from "@/components/ThemedText";
 import Spacer from "@/components/ui/Spacer";
-import {StyleSheet} from "react-native";
+import {StyleSheet, Text} from "react-native";
+import {useUser} from "@/hooks/useUser";
+import ThemedButton from "@/components/ThemedButton";
 
 const Profile = () => {
+    const { logout } = useUser()
     return(
         <ThemedView style={styles.container}>
             <ThemedText style={styles.heading}>
@@ -11,8 +14,13 @@ const Profile = () => {
             </ThemedText>
             <Spacer />
 
+            <ThemedButton onPress={logout} style={undefined}>
+                <Text style={{ color: "f2f2f2" }}>Logout</Text>
+            </ThemedButton>
+
             <ThemedText style={undefined}>Time to start adding receipts</ThemedText>
             <Spacer />
+
 
         </ThemedView>
     )

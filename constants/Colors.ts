@@ -8,6 +8,7 @@ const tintColorDark = '#fff';
 
 export const Colors = {
   primary: "#6849a7",
+  warning: "#D60409",
 
   light: {
     text: '#11181C',

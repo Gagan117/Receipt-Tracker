@@ -1,6 +1,7 @@
 import {createContext, useState} from "react";
 import {account} from "@/lib/appwrite";
 import { ID } from "react-native-appwrite"
+import {throws} from "node:assert";
 
 export const UserContext = createContext()
 
@@ -13,7 +14,7 @@ export function UserProvider({ children }){
             const response = await account.get()
             setUser(response)
         } catch (error) {
-            console.log(error.message)
+            throw Error(error.message)
         }
     }
 
@@ -22,12 +23,13 @@ export function UserProvider({ children }){
             await account.create(ID.unique(), email, password)
             await login(email, password)
         } catch (error) {
-            console.log(error.message)
+            throw Error(error.message)
         }
     }
 
     async function logout() {
-
+        await account.deleteSession("current")
+        setUser(null)
     }
     
     return (
