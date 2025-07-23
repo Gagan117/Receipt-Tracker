@@ -1,6 +1,14 @@
 import ThemedView from "@/components/ThemedView";
 import ThemedText from "@/components/ThemedText";
-import {StyleSheet, Pressable, Text, TextInput, TouchableWithoutFeedback, Keyboard} from "react-native";
+import {
+    StyleSheet,
+    Pressable,
+    Text,
+    TextInput,
+    TouchableWithoutFeedback,
+    Keyboard,
+    ActivityIndicator
+} from "react-native";
 import Spacer from "@/components/ui/Spacer";
 import {Link} from "expo-router";
 import {Colors} from "@/constants/Colors";
@@ -8,6 +16,7 @@ import ThemedButton from "@/components/ThemedButton";
 import ThemedTextInput from "@/components/ThemedTextInput";
 import {useState} from "react";
 import {useUser} from "@/hooks/useUser";
+import ThemedLoader from "@/components/ThemedLoader";
 
 const Login = () => {
     const[email, setEmail] = useState('')
