@@ -1,8 +1,8 @@
-import { createContext, useState } from "react";
+import {createContext, useEffect, useState} from "react";
 import {databases} from "@/lib/appwrite";
 import {ID} from "react-native-appwrite";
 import {useUser} from "@/hooks/useUser";
-import {Permission, Role} from "appwrite";
+import {Permission, Query, Role} from "appwrite";
 
 const DATABASE_ID = "6865b500002a35d16de0"
 const COLLECTION_ID = "6880ef17002db418f97b"
@@ -15,7 +15,16 @@ export function ReceiptProvider({ children }) {
 
     async function fetchReceipts() {
         try {
+            const response = await databases.listDocuments(
+                DATABASE_ID,
+                COLLECTION_ID,
+                [
+                    Query.equal('userId', user.$id)
+                ]
+            )
 
+            setReceipts(response.documents)
+            console.log(response.documents)
         } catch(error){
             console.error(error.message)
         }
@@ -54,6 +63,14 @@ export function ReceiptProvider({ children }) {
             console.error(error.message)
         }
     }
+
+    useEffect(() => {
+        if (user){
+            fetchReceipts()
+        } else{
+            setReceipts([])
+        }
+    }, [user]);
 
     return(
         <ReceiptContext.Provider
