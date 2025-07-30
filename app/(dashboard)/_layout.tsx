@@ -50,6 +50,10 @@ const DashboardLayout = () => {
                             />
                         )}}
                 />
+                <Tabs.Screen
+                    name="receipts/[id]"
+                    options={{href:null}}
+                />
             </Tabs>
         </UserOnly>
     )

@@ -5,9 +5,11 @@ import {FlatList, Pressable, StyleSheet} from "react-native";
 import {useReceipts} from "@/hooks/useReceipts";
 import ThemedCard from "@/components/ThemedCard";
 import {Colors} from "@/constants/Colors";
+import {useRouter} from "expo-router";
 
 const Receipt = () => {
     const { receipts } = useReceipts()
+    const router = useRouter()
     return(
         <ThemedView style={styles.container} safe={true}>
             <Spacer />
@@ -22,7 +24,7 @@ const Receipt = () => {
                 keyExtractor={(item) => item.$id}
                 contentContainerStyle={styles.list}
                 renderItem={({item}) => (
-                    <Pressable>
+                    <Pressable onPress={() => router.push(`/receipts/${item.$id}`)}>
                         <ThemedCard style={styles.card}>
                             <ThemedText style={styles.title}>{item.storeName}</ThemedText>
                             <ThemedText style={undefined}>{item.amount}</ThemedText>
