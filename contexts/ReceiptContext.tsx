@@ -1,5 +1,5 @@
 import {createContext, useEffect, useState} from "react";
-import {databases} from "@/lib/appwrite";
+import {databases, client} from "@/lib/appwrite";
 import {ID} from "react-native-appwrite";
 import {useUser} from "@/hooks/useUser";
 import {Permission, Query, Role} from "appwrite";
@@ -65,11 +65,25 @@ export function ReceiptProvider({ children }) {
     }
 
     useEffect(() => {
+        let unsubscribe
+        const channel = `databases.${DATABASE_ID}.collections.${COLLECTION_ID}.documents`
         if (user){
             fetchReceipts()
+            unsubscribe = client.subscribe(channel, (response) => {
+                const { payload, events } = response
+
+                if(events[0].includes('create')){
+                    setReceipts((prevReceipts) => [...prevReceipts, payload])
+                }
+            })
         } else{
             setReceipts([])
         }
+
+        return () => {
+            if(unsubscribe) unsubscribe()
+        }
+
     }, [user]);
 
     return(
