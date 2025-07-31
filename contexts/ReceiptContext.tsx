@@ -32,7 +32,13 @@ export function ReceiptProvider({ children }) {
 
     async function fetchReceiptById(id) {
         try {
+            const response = await databases.getDocument(
+                DATABASE_ID,
+                COLLECTION_ID,
+                id,
+            )
 
+            return response
         } catch(error){
             console.error(error.message)
         }
@@ -58,7 +64,11 @@ export function ReceiptProvider({ children }) {
 
     async function deleteReceipt(id){
         try {
-
+            await databases.deleteDocument(
+                DATABASE_ID,
+                COLLECTION_ID,
+                id,
+            )
         } catch(error){
             console.error(error.message)
         }
@@ -74,6 +84,10 @@ export function ReceiptProvider({ children }) {
 
                 if(events[0].includes('create')){
                     setReceipts((prevReceipts) => [...prevReceipts, payload])
+                }
+
+                if(events[0].includes('delete')){
+                    setReceipts((prevReceipts) => prevReceipts.filter((book) => book.$id != payload.$id))
                 }
             })
         } else{
